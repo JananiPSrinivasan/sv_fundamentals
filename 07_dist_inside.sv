@@ -1,8 +1,9 @@
 // Constraints with dist and inside.
-// inside -> normal distribuition with occurance of repeat is one
-// dist, -> normal distribution if weights not mentioned. 
-// := all values get equal weight
-// :/  the weight gets equally divided for  all in the given range
+// inside -> value must be one of the listed values/ranges; each is equally likely (uniform, not "normal")
+// dist   -> weighted distribution; values not listed are never chosen
+// :=     -> EACH value in the range gets the full weight   ([13:15] := 2 -> 2+2+2 = 6 total)
+// :/     -> the weight is DIVIDED across the range          ([8:12] :/ 2 -> 0.4 each, 2 total)
+// Below: total weight = 3 + 2 + 6 = 11 -> 1-3: 27%, 8-12: 18%, 13-15: 55%, 0 and 4-7: never
 
 class constraints_ins_dist;
     rand local bit [3:0] length;

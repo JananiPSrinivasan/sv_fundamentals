@@ -10,8 +10,8 @@ endclass
 class namedframe; 
     local string name; // String property
     // local - name is visible only inside this class, cannot be modified externally
-    bit [3:0] data; // data prpoperty
-    bit [7:0] addr; // data prpoperty
+    bit [3:0] data; // data property
+    bit [7:0] addr; // data property
 
     function new(string name);
         this.name = name; // this. is the explicit reference to the current class object
@@ -46,7 +46,9 @@ endmodule
 module tb1; 
     namedframe nf1 = new("nf1"); // explicit constructor : Can be used to initalise class properties 
     namedframe nf2 = new ("nf2");
-   // namedframe nf1 = new("nf1a"); This is invalid because a class handle is just a single memory address, and a single memory address cannot point to two separate places at once
+   // namedframe nf1 = new("nf1a"); This is invalid because it DECLARES nf1 a second time in the same scope (duplicate name).
+   // Re-assigning without the type, e.g. nf1 = new("nf1a"); inside initial, is legal:
+   // the handle simply points to the new object, and the old object is freed automatically.
 
     initial begin
         //nf1.name = "nframe";

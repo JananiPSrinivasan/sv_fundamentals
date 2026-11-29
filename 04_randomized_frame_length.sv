@@ -16,15 +16,15 @@ class randFrame;
         end
     endfunction
 
-    // the post randomisation calls the data rand. why?
-    // First the instance create has to randomise the property 
-    // Randomise is an inbuilt function which will implicitly call two other methods
-    // pre_randomise and post_randomise
-    // Pre-Randomise runs as soon as the randomise function is called, to clear the exisiting states and randomise the data member based on the conditions given here
-    // after pre-randomise, the randomise function runs
-    // then post_randomise runs, to display if the randomization was successful and run any other dependencies
-    // In this case, the payload depends on the length and the length is to be randomized first. 
-    // That is why the function data_rand() is called in post_randomise
+    // post_randomize() calls data_rand(). Why?
+    // randomize() is a built-in method. It automatically calls two optional hooks:
+    //   1. pre_randomize()  - runs BEFORE solving. It is empty by default; it does NOT
+    //                         clear or randomize anything, it is only for your own setup code.
+    //   2. the solver       - picks values for all rand properties (here: length)
+    //   3. post_randomize() - runs AFTER solving, ONLY if randomization succeeded.
+    //                         Used for work that depends on the new random values.
+    // The payload size depends on length, and length only has its new value after the
+    // solver runs. That is why data_rand() is called from post_randomize().
     function void post_randomize(); 
         data_rand();
     endfunction
